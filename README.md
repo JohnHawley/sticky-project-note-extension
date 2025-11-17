@@ -28,6 +28,6 @@ The scratch file is stored per-workspace under `.vscode/sticky-project-note.md`.
 ## Install as a Local Extension
 1. Build once: `npm install && npm run compile`.
 2. Install VS Code's packaging CLI (one-time): `npm install -g @vscode/vsce`.
-3. Package the extension from the project root: `vsce package` (creates `sticky-project-note-0.0.1.vsix`).
+3. Package the extension from the project root: `vsce package` (creates `sticky-project-note-extension-0.0.1.vsix`).
 4. In VS Code press `⇧⌘P`, run `Extensions: Install from VSIX…`, and select the generated `.vsix`.
 5. Reload when prompted; the Sticky Project Note view appears beside Explorer. For rapid iteration, keep the folder open in VS Code and press `F5` to run the extension host instead of packaging.

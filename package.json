@@ -1,0 +1,57 @@
+{
+  "name": "sticky-project-note",
+  "displayName": "Sticky Project Note",
+  "publisher": "john",
+  "version": "0.0.23",
+  "description": "Keep a sticky note per workspace that saves straight into .vscode/sticky-project-note.md.",
+  "repository": {},
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:stickyProjectNote.view",
+    "onCommand:stickyProjectNote.openNote",
+    "onCommand:stickyProjectNote.closeNote"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "stickyProjectNote.openNote",
+        "title": "Open This Project's Sticky Note",
+        "category": "Sticky Project Note"
+      },
+      {
+        "command": "stickyProjectNote.closeNote",
+        "title": "Close This Project's Sticky Note",
+        "category": "Sticky Project Note"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "stickyProjectNote.view",
+          "name": "Sticky Project Note",
+          "type": "webview",
+          "contextualTitle": "Sticky Project Note",
+          "visibility": "visible"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "bump": "npm version patch --no-git-tag-version",
+    "build": "npm run bump && npm run compile && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/vscode": "^1.106.1",
+    "typescript": "^5.9.3"
+  }
+}
